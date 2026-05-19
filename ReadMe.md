@@ -1,147 +1,130 @@
 
-🚀 Engine Fuel Consumption Management System
+# Engine Fuel Consumption Management System
 
-📌 Overview
-The Engine Fuel Consumption Management System is a full-stack web application designed to monitor, manage, and analyze fuel consumption across multiple engines.
-It provides a real-time, data-driven interface for tracking usage, identifying trends, and enabling better operational decisions through intuitive dashboards and analytics.
+A full-stack web application to monitor, manage, and analyze fuel consumption across multiple engines. The app provides real-time dashboards, historical data, and filtering to help teams make data-driven decisions.
 
-🧠 Problem Statement
-Managing fuel consumption manually across multiple engines quickly becomes:
-Error-prone
-Hard to track over time
-Difficult to analyze for optimization
+## Problem Statement
 
-This project solves these challenges by introducing:
-✔ Structured data storage
-✔ Real-time updates
-✔ Interactive analytics
-✔ Scalable architecture
+Managing fuel consumption manually across many engines is error-prone, hard to track over time, and difficult to analyze. This project addresses those problems by providing:
 
-✨ Key Features
-⚙️ Engine Management
-Add new engines with:
-Unique matricule
-Engine name
-Centralized engine registry
+- Structured data storage
+- Real-time updates
+- Interactive analytics
+- Scalable architecture
 
-⛽ Consumption Tracking
-Record fuel consumption per engine
-Attach optional notes for context
-Historical data persistence
+## Key Features
 
-📊 Analytics Dashboard
-Visualize fuel consumption over time
-Interactive charts
-Trend analysis
+- Engine management (add/edit engines with unique identifiers)
+- Consumption tracking with optional notes and historical persistence
+- Analytics dashboard with interactive charts and trend analysis
+- Advanced filtering (by engine and date range)
+- Real-time UI updates after data changes
 
-🔍 Advanced Filtering
-Filter by:
-Engine
-Date range
-Enables precise analysis and comparisons
+## Application Preview
 
-⚡ Real-Time Updates
-Instant UI refresh after data changes
-Ensures dashboards always reflect the latest state
-
-🖥️ Application Preview
 Dashboard View
-![alt text](screenshots/dashboard_1.png) ![alt text](screenshots/dashboard_2.png) ![alt text](screenshots/dashboard_3.png)
-Analytics View
-![alt text](screenshots/analytics_3.png) ![alt text](screenshots/analytics_2.png) ![alt text](screenshots/analytics_1.png)
 
-🏗️ Architecture
-The project follows a clean separation of concerns:
+![Dashboard 1](screenshots/dashboard_1.png)
+![Dashboard 2](screenshots/dashboard_2.png)
+![Dashboard 3](screenshots/dashboard_3.png)
+
+Analytics View
+
+![Analytics 1](screenshots/analytics_1.png)
+![Analytics 2](screenshots/analytics_2.png)
+![Analytics 3](screenshots/analytics_3.png)
+
+## Architecture
+
+```
 /
 │
 ├── Front/   → React + Vite frontend
 └── Back/    → Spring Boot backend
+```
 
-🔹 Backend (Spring Boot)
-RESTful API design
-Business logic & validation
-Data persistence layer
+### Backend (Spring Boot)
 
-🔹 Frontend (React + Vite)
-Component-based architecture
-Reactive state updates
-Data visualization (charts)
+- RESTful API
+- Business logic & validation
+- Data persistence (JPA)
 
-🔹 Database (PostgreSQL)
-Relational schema
-Optimized for time-series consumption data
+### Frontend (React + Vite)
 
-🧰 Tech Stack
-Backend
-Spring Boot
-Spring Data JPA
-PostgreSQL
-Frontend
-React
-Vite
-Axios
-Charting Library (e.g., Chart.js / Recharts)
+- Component-based UI
+- Reactive state and data fetching
+- Charting for visualization
 
-🔄 Data Flow
-User submits data (engine or consumption)
-Frontend sends request via REST API
-Backend processes and stores data in PostgreSQL
-UI refreshes automatically with updated data
-Charts update dynamically
+### Database (PostgreSQL)
 
-📈 Key Design Decisions
-✅ Real-Time UX
-Instead of requiring manual refresh:
-State is updated immediately after API calls
-Provides seamless user experience
+- Relational schema optimized for time-series consumption data
 
-✅ Modular Structure
-Frontend and backend are fully decoupled
-Enables independent scaling and deployment
+## Tech Stack
 
-✅ Time-Series Focus
-Data model optimized for:
-Filtering
-Aggregation
-Visualization
+- Backend: Spring Boot, Spring Data JPA
+- Database: PostgreSQL
+- Frontend: React, Vite, Axios
+- Charts: Chart.js / Recharts (or similar)
 
+## Data Flow
 
-🚀 Getting Started
+1. User submits engine or consumption data in the UI
+2. Frontend calls the backend REST API
+3. Backend validates and stores data in PostgreSQL
+4. Frontend updates state and charts refresh
 
-🔧 Prerequisites
-Node.js (v18+)
-Java 17+
-PostgreSQL
+## Getting Started
 
-▶️ Backend Setup
+### Prerequisites
+
+- Node.js (v18+)
+- Java 17+
+- PostgreSQL
+
+### Backend (development)
+
+Open a terminal and run:
+
+```bash
 cd Back
 ./mvnw spring-boot:run
-Configure your application.properties:
+```
+
+On Windows you can run `mvnw.cmd` if `./mvnw` is not supported.
+
+Configure `src/main/resources/application.properties` (or `target/classes/application.properties`) with your database settings, for example:
+
+```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/engine_db
 spring.datasource.username=your_user
 spring.datasource.password=your_password
 spring.jpa.hibernate.ddl-auto=update
+```
 
-💻 Frontend Setup
+### Frontend (development)
+
+```bash
 cd Front
 npm install
 npm run dev
+```
 
-📊 Future Improvements
-🔐 Authentication & role-based access
-📉 Advanced analytics (forecasting, anomaly detection)
-📤 Export reports (PDF/Excel)
-🌍 Deployment (Docker + CI/CD)
-🔔 Alerts on abnormal consumption
+## Future Improvements
 
-🧩 What This Project Demonstrates
-This project highlights strong skills in:
-Full-stack development
-REST API design
-Data visualization
-Real-time UI updates
-Clean architecture practices
-Working with relational databases
+- Authentication & role-based access
+- Advanced analytics (forecasting, anomaly detection)
+- Export reports (PDF/Excel)
+- Dockerized deployment and CI/CD
+- Alerts on abnormal consumption
 
-📬 Contact
-Feel free to reach out for collaboration or opportunities.
+## What This Project Demonstrates
+
+- Full-stack development
+- REST API design
+- Data visualization and time-series handling
+- Real-time UI updates
+- Clean, modular architecture
+
+## Contact
+
+Feel free to reach out for collaboration or questions.
